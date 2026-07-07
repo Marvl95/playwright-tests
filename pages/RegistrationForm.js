@@ -10,12 +10,11 @@ export const buildValidUser = () => ({
   repeatPassword: 'Password1',
 });
 
-// Page object for the qauto "Registration" modal.
+// The qauto "Registration" modal (opening it is the HomePage's responsibility).
 export class RegistrationForm {
   constructor(page) {
     this.page = page;
 
-    this.signUpButton = page.getByRole('button', { name: 'Sign up' });
     this.modal = page.locator('app-signup-modal');
     this.title = this.modal.locator('.modal-title');
 
@@ -28,6 +27,8 @@ export class RegistrationForm {
     this.repeatPassword = page.locator('#signupRepeatPassword');
     this.registerButton = this.modal.getByRole('button', { name: 'Register' });
 
+    this.invalidFeedback = '.invalid-feedback p';
+
     this.fieldByKey = {
       name: this.name,
       lastName: this.lastName,
@@ -37,9 +38,7 @@ export class RegistrationForm {
     };
   }
 
-  async open() {
-    await this.page.goto('/');
-    await this.signUpButton.click();
+  async expectVisible() {
     await expect(this.title).toHaveText('Registration');
   }
 
@@ -59,12 +58,16 @@ export class RegistrationForm {
     await this.blur();
   }
 
-  // Validation message shown under a field (.invalid-feedback p in its form-group).
   error(key) {
-    return this.fieldByKey[key].locator('xpath=..').locator('.invalid-feedback p');
+    return this.fieldByKey[key].locator('xpath=..').locator(this.invalidFeedback);
   }
 
   async submit() {
     await this.registerButton.click();
+  }
+
+  async register(user) {
+    await this.fill(user);
+    await this.submit();
   }
 }
