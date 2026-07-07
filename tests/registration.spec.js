@@ -1,4 +1,4 @@
-import { test, expect } from '../fixtures';
+import { test, expect } from '../fixtures/index.js';
 import { buildValidUser } from '../pages/RegistrationForm';
 
 // Bootstrap's invalid border color used across the form.
@@ -6,7 +6,7 @@ const INVALID_BORDER = 'rgb(220, 53, 69)';
 
 test.describe('qauto — registration form (Page Objects)', () => {
   test.beforeEach(async ({ homePage, registrationForm }) => {
-    await homePage.open();
+    await homePage.goto('/');
     await homePage.openRegistrationForm();
     await registrationForm.expectVisible();
   });

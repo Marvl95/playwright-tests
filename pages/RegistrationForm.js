@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import { BasePage } from './BasePage';
 
 // A valid, unique user. Per HW requirement the email starts with the "aqa"
 // prefix so autotest-created users can be told apart from real ones.
@@ -11,9 +12,9 @@ export const buildValidUser = () => ({
 });
 
 // The qauto "Registration" modal (opening it is the HomePage's responsibility).
-export class RegistrationForm {
+export class RegistrationForm extends BasePage {
   constructor(page) {
-    this.page = page;
+    super(page);
 
     this.modal = page.locator('app-signup-modal');
     this.title = this.modal.locator('.modal-title');

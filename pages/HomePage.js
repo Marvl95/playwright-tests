@@ -7,10 +7,6 @@ export class HomePage extends BasePage {
     this.signUpButton = page.getByRole('button', { name: 'Sign up' });
   }
 
-  async open() {
-    await this.goto('/');
-  }
-
   async openRegistrationForm() {
     await this.signUpButton.click();
   }

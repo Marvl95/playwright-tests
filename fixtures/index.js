@@ -1,7 +1,7 @@
 import { test as base } from '@playwright/test';
-import { HomePage } from './pages/HomePage';
-import { RegistrationForm } from './pages/RegistrationForm';
-import { GaragePage } from './pages/GaragePage';
+import { HomePage } from '../pages/HomePage';
+import { RegistrationForm } from '../pages/RegistrationForm';
+import { GaragePage } from '../pages/GaragePage';
 
 // Extend the base test so specs receive ready-to-use page objects as fixtures.
 export const test = base.extend({
