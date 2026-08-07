@@ -6,6 +6,8 @@ import { defineConfig, devices } from '@playwright/test';
 import dotenv from 'dotenv';
 dotenv.config({ path: process.env.ENV_FILE || '.env' });
 
+const API_SPECS = /.*\.api\.spec\.js/;
+
 /**
  * @see https://playwright.dev/docs/test-configuration
  */
@@ -55,22 +57,32 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
 
+    /* API tests need no browser and provision their own user, so they run once
+       instead of being repeated by every browser project. */
+    {
+      name: 'api',
+      testMatch: API_SPECS,
+    },
+
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
       dependencies: ['setup'],
+      testIgnore: API_SPECS,
     },
 
     {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },
       dependencies: ['setup'],
+      testIgnore: API_SPECS,
     },
 
     {
       name: 'webkit',
       use: { ...devices['Desktop Safari'] },
       dependencies: ['setup'],
+      testIgnore: API_SPECS,
     },
 
     /* Test against mobile viewports. */
