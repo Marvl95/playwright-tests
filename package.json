@@ -25,7 +25,7 @@
   },
   "homepage": "https://github.com/Marvl95/playwright-tests#readme",
   "devDependencies": {
-    "@playwright/test": "^1.61.1",
+    "@playwright/test": "1.39.0",
     "@types/node": "^26.1.0",
     "cross-env": "^10.1.0",
     "dotenv": "^17.4.2"
