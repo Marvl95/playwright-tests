@@ -10,8 +10,12 @@ jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    # GHA mounts HOME as /github/home (uid 1001). Firefox refuses to start as
+    # root with that HOME, so we point it to /root inside the container.
     container:
       image: mcr.microsoft.com/playwright:v1.39.0-jammy
+    env:
+      HOME: /root
 
     steps:
       - name: Checkout
